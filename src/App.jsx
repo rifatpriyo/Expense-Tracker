@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Summary from './Summary'
+import SpendingChart from './SpendingChart'
 import TransactionForm from './TransactionForm'
 import TransactionList from './TransactionList'
 
@@ -34,6 +35,16 @@ function App() {
     .reduce((sum, t) => sum + Number(t.amount), 0);
 
   const balance = totalIncome - totalExpenses;
+
+  const spendingByCategory = categories
+    .map(category => {
+      const total = transactions
+        .filter(t => t.type === "expense" && t.category === category)
+        .reduce((sum, t) => sum + Number(t.amount), 0);
+
+      return { category, total };
+    })
+    .filter(item => item.total > 0);
 
   let filteredTransactions = transactions;
   if (filterType !== "all") {
@@ -78,6 +89,8 @@ function App() {
         totalExpenses={totalExpenses}
         balance={balance}
       />
+
+      <SpendingChart data={spendingByCategory} />
 
       <TransactionForm
         description={description}

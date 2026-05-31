@@ -12,6 +12,7 @@ This is a React + Vite expense tracker starter project.
 - `src/` contains the main React app code.
 - `src/App.jsx` is the main app component. It owns transaction state, form state, filter state, total calculations, and filtered transaction data.
 - `src/Summary.jsx` renders the income, expenses, and balance summary cards from props.
+- `src/SpendingChart.jsx` renders the spending by category chart using Recharts.
 - `src/TransactionForm.jsx` renders the add transaction form from props and calls handler props when fields change or the form submits.
 - `src/TransactionList.jsx` renders the transaction filters and table from props.
 - `src/App.css` contains app-specific styling.
@@ -23,6 +24,7 @@ This is a React + Vite expense tracker starter project.
 - Keep app-level state in `src/App.jsx` unless there is a clear reason to move it.
 - Keep child components focused on rendering UI and calling callback props.
 - `App.jsx` calculates `totalIncome`, `totalExpenses`, and `balance`, then passes those values into `Summary`.
+- `App.jsx` calculates spending by expense category, then passes that chart data into `SpendingChart`.
 - `App.jsx` applies type and category filters, then passes the filtered transactions into `TransactionList`.
 - Transaction amounts are currently stored as strings because they come from form inputs, so convert them with `Number(...)` before doing math.
 

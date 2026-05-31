@@ -5,7 +5,16 @@ function TransactionList({
   filterCategory,
   onFilterTypeChange,
   onFilterCategoryChange,
+  onDeleteTransaction,
 }) {
+  const handleDeleteClick = (transaction) => {
+    const shouldDelete = window.confirm(`Are you sure you want to delete "${transaction.description}"?`);
+
+    if (shouldDelete) {
+      onDeleteTransaction(transaction.id);
+    }
+  };
+
   return (
     <div className="transactions">
       <h2>Transactions</h2>
@@ -30,6 +39,7 @@ function TransactionList({
             <th>Description</th>
             <th>Category</th>
             <th>Amount</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -40,6 +50,11 @@ function TransactionList({
               <td>{t.category}</td>
               <td className={t.type === "income" ? "income-amount" : "expense-amount"}>
                 {t.type === "income" ? "+" : "-"}${t.amount}
+              </td>
+              <td>
+                <button className="delete-btn" onClick={() => handleDeleteClick(t)}>
+                  Delete
+                </button>
               </td>
             </tr>
           ))}

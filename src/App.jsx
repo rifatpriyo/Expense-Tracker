@@ -63,6 +63,10 @@ function App() {
     setCategory("food");
   };
 
+  const handleDeleteTransaction = (id) => {
+    setTransactions(transactions.filter(t => t.id !== id));
+  };
+
 
   return (
     <div className="app">
@@ -95,6 +99,7 @@ function App() {
         filterCategory={filterCategory}
         onFilterTypeChange={setFilterType}
         onFilterCategoryChange={setFilterCategory}
+        onDeleteTransaction={handleDeleteTransaction}
       />
     </div>
   );

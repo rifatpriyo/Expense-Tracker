@@ -81,8 +81,13 @@ function App() {
 
   return (
     <div className="app">
-      <h1>Finance Tracker</h1>
-      <p className="subtitle">Track your income and expenses</p>
+      <header className="app-header">
+        <div>
+          <p className="eyebrow">Personal finance</p>
+          <h1>Finance Tracker</h1>
+        </div>
+        <p className="subtitle">Track your income and expenses</p>
+      </header>
 
       <Summary
         totalIncome={totalIncome}
@@ -90,20 +95,22 @@ function App() {
         balance={balance}
       />
 
-      <SpendingChart data={spendingByCategory} />
+      <div className="dashboard-grid">
+        <SpendingChart data={spendingByCategory} />
 
-      <TransactionForm
-        description={description}
-        amount={amount}
-        type={type}
-        category={category}
-        categories={categories}
-        onDescriptionChange={setDescription}
-        onAmountChange={setAmount}
-        onTypeChange={setType}
-        onCategoryChange={setCategory}
-        onSubmit={handleSubmit}
-      />
+        <TransactionForm
+          description={description}
+          amount={amount}
+          type={type}
+          category={category}
+          categories={categories}
+          onDescriptionChange={setDescription}
+          onAmountChange={setAmount}
+          onTypeChange={setType}
+          onCategoryChange={setCategory}
+          onSubmit={handleSubmit}
+        />
+      </div>
 
       <TransactionList
         transactions={filteredTransactions}

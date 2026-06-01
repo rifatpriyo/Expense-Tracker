@@ -13,7 +13,14 @@ function SpendingChart({ data }) {
         <div className="chart-wrapper">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
-              <Pie data={data} dataKey="total" nameKey="category" outerRadius={90}>
+              <Pie
+                data={data}
+                dataKey="total"
+                nameKey="category"
+                innerRadius={52}
+                outerRadius={92}
+                paddingAngle={3}
+              >
                 {data.map((entry, index) => (
                   <Cell key={entry.category} fill={COLORS[index % COLORS.length]} />
                 ))}

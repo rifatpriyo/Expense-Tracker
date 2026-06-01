@@ -16,21 +16,23 @@ function TransactionForm({
       <form onSubmit={onSubmit}>
         <input
           type="text"
+          aria-label="Description"
           placeholder="Description"
           value={description}
           onChange={(e) => onDescriptionChange(e.target.value)}
         />
         <input
           type="number"
+          aria-label="Amount"
           placeholder="Amount"
           value={amount}
           onChange={(e) => onAmountChange(e.target.value)}
         />
-        <select value={type} onChange={(e) => onTypeChange(e.target.value)}>
+        <select aria-label="Type" value={type} onChange={(e) => onTypeChange(e.target.value)}>
           <option value="income">Income</option>
           <option value="expense">Expense</option>
         </select>
-        <select value={category} onChange={(e) => onCategoryChange(e.target.value)}>
+        <select aria-label="Category" value={category} onChange={(e) => onCategoryChange(e.target.value)}>
           {categories.map(cat => (
             <option key={cat} value={cat}>{cat}</option>
           ))}
